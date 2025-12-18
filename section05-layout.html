@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Section 5 – CSS Layout Systems</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <h1>CSS Master Guide</h1>
+        <nav>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="section01-introduction.html">1. Introduction</a></li>
+            <li><a href="section02-history.html">2. History &amp; Versions</a></li>
+            <li><a href="section03-selectors.html">3. Selectors</a></li>
+            <li><a href="section04-box-model.html">4. Box Model</a></li>
+            <li><a href="section05-layout.html">5. Layout Systems</a></li>
+            <li><a href="section06-structure.html">6. Page Structure</a></li>
+            <li><a href="section07-cards.html">7. Card Design</a></li>
+            <li><a href="section08-tables.html">8. Table Design</a></li>
+            <li><a href="section09-typography.html">9. Typography</a></li>
+            <li><a href="section10-visuals.html">10. Colors &amp; Visuals</a></li>
+            <li><a href="section11-animations.html">11. Effects &amp; Animations</a></li>
+            <li><a href="section12-responsive.html">12. Responsive Design</a></li>
+            <li><a href="section13-modern.html">13. Modern CSS</a></li>
+            <li><a href="section14-reference.html">14. Property Reference</a></li>
+            <li><a href="section15-best-practices.html">15. Best Practices</a></li>
+          </ul>
+        </nav>
+      </aside>
+      <main class="content">
+        <header class="content-header">
+          <h2>Section 5 – CSS Layout Systems</h2>
+          <p class="tagline">Normal flow, display, positioning, floats, Flexbox, Grid, multi-column.</p>
+        </header>
+
+        <section class="section-block">
+          <h3>5.1 Normal flow</h3>
+          <p>
+            In normal document flow, block elements stack vertically and inline elements flow
+            horizontally within a line. Understanding this baseline helps you decide when to use
+            Flexbox or Grid.
+          </p>
+          <pre><code>p {
+  margin-bottom: 1rem;
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>5.2 Display property</h3>
+          <div class="property-card">
+            <h4><code class="inline-code">display: block</code></h4>
+            <p><strong>Description:</strong> Element takes full width and starts on a new line.</p>
+            <pre><code>.block-example {
+  display: block;
+}</code></pre>
+          </div>
+          <div class="property-card">
+            <h4><code class="inline-code">display: inline</code></h4>
+            <p><strong>Description:</strong> Flows with text; width/height not applied.</p>
+            <pre><code>.inline-example {
+  display: inline;
+}</code></pre>
+          </div>
+          <div class="property-card">
+            <h4><code class="inline-code">display: inline-block</code></h4>
+            <p><strong>Description:</strong> Behaves inline but supports width/height and box model.</p>
+            <pre><code>.badge {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+}</code></pre>
+          </div>
+          <div class="property-card">
+            <h4><code class="inline-code">display: none</code></h4>
+            <p><strong>Description:</strong> Element is not rendered and takes no space.</p>
+            <pre><code>.modal {
+  display: none;
+}</code></pre>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h3>5.3 Positioning</h3>
+          <div class="property-card">
+            <h4>Static (default)</h4>
+            <pre><code>.box {
+  position: static;
+}</code></pre>
+          </div>
+          <div class="property-card">
+            <h4>Relative</h4>
+            <pre><code>.badge {
+  position: relative;
+  top: -2px;
+}</code></pre>
+          </div>
+          <div class="property-card">
+            <h4>Absolute</h4>
+            <pre><code>.tooltip-wrapper {
+  position: relative;
+}
+
+.tooltip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+}</code></pre>
+          </div>
+          <div class="property-card">
+            <h4>Fixed</h4>
+            <pre><code>.fab {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+}</code></pre>
+          </div>
+          <div class="property-card">
+            <h4>Sticky</h4>
+            <pre><code>.header {
+  position: sticky;
+  top: 0;
+  background-color: #ffffff;
+  z-index: 10;
+}</code></pre>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h3>5.4 Float &amp; clear (legacy layout)</h3>
+          <pre><code>.image-left {
+  float: left;
+  margin: 0 1rem 1rem 0;
+}
+
+.footer {
+  clear: both;
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>5.5 Flexbox (1D layout)</h3>
+          <div class="property-card">
+            <h4>Flex container</h4>
+            <pre><code>.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}</code></pre>
+          </div>
+          <div class="property-card">
+            <h4>Flex direction, wrap &amp; gap</h4>
+            <pre><code>.card-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}</code></pre>
+          </div>
+          <div class="property-card">
+            <h4>Flex items</h4>
+            <pre><code>.card {
+  flex: 1 1 280px; /* grow, shrink, basis */
+}</code></pre>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h3>5.6 CSS Grid (2D layout)</h3>
+          <div class="property-card">
+            <h4>Basic grid container</h4>
+            <pre><code>.grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}</code></pre>
+          </div>
+          <div class="property-card">
+            <h4>Named areas</h4>
+            <pre><code>.layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";
+}
+
+.header { grid-area: header; }
+.sidebar { grid-area: sidebar; }
+.main { grid-area: main; }
+.footer { grid-area: footer; }</code></pre>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h3>5.7 Multi-column layout</h3>
+          <pre><code>.article {
+  column-count: 2;
+  column-gap: 2rem;
+}
+
+.article h2 {
+  column-span: all;
+}</code></pre>
+        </section>
+      </main>
+    </div>
+  </body>
+  </html>
+
+

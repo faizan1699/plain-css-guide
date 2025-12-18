@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Section 3 – CSS Selectors</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <h1>CSS Master Guide</h1>
+        <nav>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="section01-introduction.html">1. Introduction</a></li>
+            <li><a href="section02-history.html">2. History &amp; Versions</a></li>
+            <li><a href="section03-selectors.html">3. Selectors</a></li>
+            <li><a href="section04-box-model.html">4. Box Model</a></li>
+            <li><a href="section05-layout.html">5. Layout Systems</a></li>
+            <li><a href="section06-structure.html">6. Page Structure</a></li>
+            <li><a href="section07-cards.html">7. Card Design</a></li>
+            <li><a href="section08-tables.html">8. Table Design</a></li>
+            <li><a href="section09-typography.html">9. Typography</a></li>
+            <li><a href="section10-visuals.html">10. Colors &amp; Visuals</a></li>
+            <li><a href="section11-animations.html">11. Effects &amp; Animations</a></li>
+            <li><a href="section12-responsive.html">12. Responsive Design</a></li>
+            <li><a href="section13-modern.html">13. Modern CSS</a></li>
+            <li><a href="section14-reference.html">14. Property Reference</a></li>
+            <li><a href="section15-best-practices.html">15. Best Practices</a></li>
+          </ul>
+        </nav>
+      </aside>
+      <main class="content">
+        <header class="content-header">
+          <h2>Section 3 – CSS Selectors</h2>
+          <p class="tagline">All selector types, from basic to advanced.</p>
+        </header>
+
+        <section class="section-block">
+          <h3>3.1 Basic selectors</h3>
+          <div class="property-card">
+            <h4>Universal selector (<code class="inline-code">*</code>)</h4>
+            <p class="property-meta">
+              <strong>Syntax:</strong> <code class="inline-code">*</code> – matches all elements.
+            </p>
+            <p><strong>Use:</strong> Global resets or shared base rules (use with care for performance).</p>
+            <pre><code>* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}</code></pre>
+          </div>
+
+          <div class="property-card">
+            <h4>Type selector</h4>
+            <p class="property-meta">
+              <strong>Syntax:</strong> <code class="inline-code">p</code>, <code class="inline-code">h1</code>, <code class="inline-code">button</code>
+            </p>
+            <p><strong>Use:</strong> Base styles for semantic tags.</p>
+            <pre><code>p {
+  margin-bottom: 1rem;
+  color: #4b5563;
+}</code></pre>
+          </div>
+
+          <div class="property-card">
+            <h4>Class selector</h4>
+            <p class="property-meta">
+              <strong>Syntax:</strong> <code class="inline-code">.btn-primary</code> – matches elements with that class name.
+            </p>
+            <p><strong>Use:</strong> Component and utility styling (recommended for most styling).</p>
+            <pre><code>.btn-primary {
+  background-color: #2563eb;
+  color: #ffffff;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+}</code></pre>
+          </div>
+
+          <div class="property-card">
+            <h4>ID selector</h4>
+            <p class="property-meta">
+              <strong>Syntax:</strong> <code class="inline-code">#main-header</code> – matches element with that <code class="inline-code">id</code>.
+            </p>
+            <p><strong>Use:</strong> Avoid for styling; good for anchors and JavaScript hooks.</p>
+            <pre><code>#main-header {
+  background-color: #111827;
+  color: #f9fafb;
+}</code></pre>
+          </div>
+
+          <div class="property-card">
+            <h4>Group selector</h4>
+            <p class="property-meta">
+              <strong>Syntax:</strong> <code class="inline-code">h1, h2, h3</code>
+            </p>
+            <p><strong>Use:</strong> Apply the same declarations to multiple selectors.</p>
+            <pre><code>h1,
+h2,
+h3 {
+  font-family: system-ui, sans-serif;
+  color: #0f172a;
+}</code></pre>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h3>3.2 Combinators</h3>
+          <div class="property-card">
+            <h4>Descendant selector (<code class="inline-code">A B</code>)</h4>
+            <p><strong>Description:</strong> Matches <code class="inline-code">B</code> inside <code class="inline-code">A</code> at any depth.</p>
+            <pre><code>nav a {
+  color: inherit;
+  text-decoration: none;
+}</code></pre>
+          </div>
+
+          <div class="property-card">
+            <h4>Child selector (<code class="inline-code">A &gt; B</code>)</h4>
+            <p><strong>Description:</strong> Matches direct children only.</p>
+            <pre><code>ul.nav &gt; li {
+  list-style: none;
+}</code></pre>
+          </div>
+
+          <div class="property-card">
+            <h4>Adjacent sibling (<code class="inline-code">A + B</code>)</h4>
+            <p><strong>Description:</strong> Matches the first <code class="inline-code">B</code> directly after <code class="inline-code">A</code>.</p>
+            <pre><code>h2 + p {
+  margin-top: 0.25rem;
+}</code></pre>
+          </div>
+
+          <div class="property-card">
+            <h4>General sibling (<code class="inline-code">A ~ B</code>)</h4>
+            <p><strong>Description:</strong> Matches all following siblings <code class="inline-code">B</code> after <code class="inline-code">A</code>.</p>
+            <pre><code>h2 ~ p {
+  color: #6b7280;
+}</code></pre>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h3>3.3 Attribute selectors</h3>
+          <div class="property-card">
+            <h4>Common patterns</h4>
+            <pre><code>/* has attribute */
+[disabled] { opacity: 0.5; }
+
+/* exact match */
+input[type="email"] {
+  border-color: #3b82f6;
+}
+
+/* starts with */
+a[href^="https://"] {
+  color: #0ea5e9;
+}
+
+/* ends with */
+a[href$=".pdf"]::after {
+  content: " (PDF)";
+}</code></pre>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h3>3.4 Pseudo-classes</h3>
+          <div class="property-card">
+            <h4>Interaction states</h4>
+            <pre><code>a {
+  color: #2563eb;
+}
+
+a:hover,
+a:focus-visible {
+  text-decoration: underline;
+}</code></pre>
+          </div>
+          <div class="property-card">
+            <h4>Structural helpers</h4>
+            <pre><code>tbody tr:nth-child(odd) {
+  background-color: #f9fafb;
+}
+
+tbody tr:hover {
+  background-color: #eff6ff;
+}</code></pre>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h3>3.5 Pseudo-elements</h3>
+          <div class="property-card">
+            <h4><code class="inline-code">::before</code> and <code class="inline-code">::after</code></h4>
+            <pre><code>.badge::before {
+  content: "●";
+  color: #22c55e;
+  margin-right: 0.35rem;
+}</code></pre>
+          </div>
+          <div class="property-card">
+            <h4>Placeholder and selection</h4>
+            <pre><code>input::placeholder {
+  color: #9ca3af;
+}
+
+::selection {
+  background-color: #2563eb;
+  color: #ffffff;
+}</code></pre>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h3>3.6 Advanced selector functions</h3>
+          <div class="property-card">
+            <h4><code class="inline-code">:is()</code></h4>
+            <p><strong>Description:</strong> Matches any selector in its list; uses the most specific of them for specificity.</p>
+            <pre><code>:is(h1, h2, h3) {
+  font-family: system-ui, sans-serif;
+}</code></pre>
+          </div>
+          <div class="property-card">
+            <h4><code class="inline-code">:where()</code></h4>
+            <p><strong>Description:</strong> Same as <code class="inline-code">:is()</code> but always zero specificity.</p>
+            <pre><code>:where(article, section, aside) h2 {
+  margin-top: 2rem;
+}</code></pre>
+          </div>
+          <div class="property-card">
+            <h4><code class="inline-code">:not()</code></h4>
+            <p><strong>Description:</strong> Excludes elements from a set.</p>
+            <pre><code>button:not(.btn-primary) {
+  background-color: #e5e7eb;
+}</code></pre>
+          </div>
+          <div class="property-card">
+            <h4><code class="inline-code">:has()</code> (parent selector)</h4>
+            <p><strong>Description:</strong> Matches elements that contain a given descendant.</p>
+            <pre><code>.form-group:has(input:invalid) {
+  border-left: 3px solid #dc2626;
+  padding-left: 0.75rem;
+}</code></pre>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+  </html>
+
+

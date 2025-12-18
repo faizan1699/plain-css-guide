@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Section 1 – CSS Introduction</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <h1>CSS Master Guide</h1>
+        <nav>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="section01-introduction.html">1. Introduction</a></li>
+            <li><a href="section02-history.html">2. History &amp; Versions</a></li>
+            <li><a href="section03-selectors.html">3. Selectors</a></li>
+            <li><a href="section04-box-model.html">4. Box Model</a></li>
+            <li><a href="section05-layout.html">5. Layout Systems</a></li>
+            <li><a href="section06-structure.html">6. Page Structure</a></li>
+            <li><a href="section07-cards.html">7. Card Design</a></li>
+            <li><a href="section08-tables.html">8. Table Design</a></li>
+            <li><a href="section09-typography.html">9. Typography</a></li>
+            <li><a href="section10-visuals.html">10. Colors &amp; Visuals</a></li>
+            <li><a href="section11-animations.html">11. Effects &amp; Animations</a></li>
+            <li><a href="section12-responsive.html">12. Responsive Design</a></li>
+            <li><a href="section13-modern.html">13. Modern CSS</a></li>
+            <li><a href="section14-reference.html">14. Property Reference</a></li>
+            <li><a href="section15-best-practices.html">15. Best Practices</a></li>
+          </ul>
+        </nav>
+      </aside>
+      <main class="content">
+        <header class="content-header">
+          <h2>Section 1 – CSS Introduction</h2>
+          <p class="tagline">What CSS is, why we use it, and how it integrates with HTML.</p>
+        </header>
+
+        <section class="section-block">
+          <h3>1.1 What is CSS?</h3>
+          <p>
+            <strong>CSS (Cascading Style Sheets)</strong> is the language used to control how HTML or
+            XML documents are presented in the browser. It defines layout, colors, typography,
+            spacing, animations, and responsive behavior.
+          </p>
+          <ul>
+            <li><strong>HTML</strong> defines the structure and meaning of the content.</li>
+            <li><strong>CSS</strong> defines how that content looks.</li>
+            <li><strong>JavaScript</strong> defines how the page behaves and reacts to users.</li>
+          </ul>
+          <pre><code>&lt;!-- HTML defines structure --&gt;
+&lt;h1&gt;Welcome&lt;/h1&gt;
+&lt;p&gt;CSS will make this text beautiful and responsive.&lt;/p&gt;
+
+&lt;!-- CSS defines presentation --&gt;
+&lt;style&gt;
+  h1 {
+    color: #0f172a;
+    font-size: 2rem;
+  }
+  p {
+    color: #4b5563;
+  }
+&lt;/style&gt;</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>1.2 Why CSS is used</h3>
+          <ul>
+            <li><strong>Separation of concerns:</strong> Keep HTML semantic and CSS for design.</li>
+            <li><strong>Reusability:</strong> One stylesheet can style many pages.</li>
+            <li><strong>Consistency:</strong> Shared design tokens and components.</li>
+            <li><strong>Maintainability:</strong> Change one class and update the whole site.</li>
+            <li><strong>Accessibility:</strong> Improve readability, contrast, and device support.</li>
+          </ul>
+        </section>
+
+        <section class="section-block">
+          <h3>1.3 How CSS works with HTML</h3>
+          <p>The browser builds a DOM from HTML and a CSSOM from CSS, then combines them.</p>
+          <ol>
+            <li>Parse HTML → create the <em>DOM tree</em>.</li>
+            <li>Parse CSS → create the <em>CSSOM</em> (CSS Object Model).</li>
+            <li>Combine DOM + CSSOM → <em>Render tree</em>.</li>
+            <li>Layout and paint elements on the screen.</li>
+          </ol>
+          <pre><code>&lt;link rel="stylesheet" href="styles.css" /&gt;
+
+&lt;h1 class="page-title"&gt;Dashboard&lt;/h1&gt;
+
+/* styles.css */
+.page-title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>1.4 Types of CSS</h3>
+          <div class="property-card">
+            <h4>Inline CSS</h4>
+            <p class="property-meta">Applied using the <code class="inline-code">style</code> attribute.</p>
+            <pre><code>&lt;button style="background-color:#2563eb;color:#fff;padding:0.5rem 1rem;"&gt;
+  Inline styled button
+&lt;/button&gt;</code></pre>
+          </div>
+          <div class="property-card">
+            <h4>Internal CSS</h4>
+            <p class="property-meta">Defined inside a <code class="inline-code">&lt;style&gt;</code> element.</p>
+            <pre><code>&lt;head&gt;
+  &lt;style&gt;
+    body { font-family: system-ui, sans-serif; }
+    h1 { color: #0f172a; }
+  &lt;/style&gt;
+&lt;/head&gt;</code></pre>
+          </div>
+          <div class="property-card">
+            <h4>External CSS</h4>
+            <p class="property-meta">Linked as a separate <code class="inline-code">.css</code> file (best practice).</p>
+            <pre><code>&lt;head&gt;
+  &lt;link rel="stylesheet" href="styles.css" /&gt;
+&lt;/head&gt;</code></pre>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h3>1.5 CSS syntax</h3>
+          <p>A CSS rule consists of a <strong>selector</strong> and a <strong>declaration block</strong>.</p>
+          <pre><code>selector {
+  property: value;
+  another-property: another-value;
+}</code></pre>
+          <pre><code>.button-primary {
+  background-color: #2563eb;
+  color: #ffffff;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>1.6 CSS comments</h3>
+          <pre><code>/* This is a CSS comment */
+body {
+  /* neutral text color */
+  color: #111827;
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>1.7 High-level best practices</h3>
+          <ul>
+            <li>Prefer semantic HTML with clean, class-based CSS.</li>
+            <li>Use external stylesheets for real projects.</li>
+            <li>Keep selectors shallow and specificity low.</li>
+            <li>Use Flexbox and Grid for layout instead of table or float hacks.</li>
+            <li>Use CSS variables for colors, spacing, and typography scales.</li>
+          </ul>
+          <pre><code>:root {
+  --color-primary: #3b82f6;
+  --radius-lg: 1rem;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  border-radius: var(--radius-lg);
+}</code></pre>
+        </section>
+      </main>
+    </div>
+  </body>
+  </html>
+
+

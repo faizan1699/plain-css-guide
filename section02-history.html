@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Section 2 – CSS History &amp; Versions</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <h1>CSS Master Guide</h1>
+        <nav>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="section01-introduction.html">1. Introduction</a></li>
+            <li><a href="section02-history.html">2. History &amp; Versions</a></li>
+            <li><a href="section03-selectors.html">3. Selectors</a></li>
+            <li><a href="section04-box-model.html">4. Box Model</a></li>
+            <li><a href="section05-layout.html">5. Layout Systems</a></li>
+            <li><a href="section06-structure.html">6. Page Structure</a></li>
+            <li><a href="section07-cards.html">7. Card Design</a></li>
+            <li><a href="section08-tables.html">8. Table Design</a></li>
+            <li><a href="section09-typography.html">9. Typography</a></li>
+            <li><a href="section10-visuals.html">10. Colors &amp; Visuals</a></li>
+            <li><a href="section11-animations.html">11. Effects &amp; Animations</a></li>
+            <li><a href="section12-responsive.html">12. Responsive Design</a></li>
+            <li><a href="section13-modern.html">13. Modern CSS</a></li>
+            <li><a href="section14-reference.html">14. Property Reference</a></li>
+            <li><a href="section15-best-practices.html">15. Best Practices</a></li>
+          </ul>
+        </nav>
+      </aside>
+      <main class="content">
+        <header class="content-header">
+          <h2>Section 2 – CSS History &amp; Versions</h2>
+          <p class="tagline">From CSS1 to modern modular CSS.</p>
+        </header>
+
+        <section class="section-block">
+          <h3>2.1 CSS Level 1 (CSS1)</h3>
+          <p>
+            <span class="pill pill--level">1996</span>
+            The first formal CSS Recommendation, defining basic styling for HTML.
+          </p>
+          <ul>
+            <li><strong>Major features:</strong> fonts, colors, text alignment, basic box model.</li>
+            <li><strong>Key properties:</strong> <code class="inline-code">font-family</code>, <code class="inline-code">font-size</code>, <code class="inline-code">color</code>, <code class="inline-code">margin</code>, <code class="inline-code">padding</code>, <code class="inline-code">border</code>, <code class="inline-code">background-color</code>.</li>
+            <li><strong>Problem solved:</strong> Removed the need for presentational HTML like <code class="inline-code">&lt;font&gt;</code> and inline styling everywhere.</li>
+          </ul>
+          <pre><code>body {
+  font-family: "Times New Roman", serif;
+  color: #333333;
+  background-color: #ffffff;
+}
+
+h1 {
+  font-size: 2em;
+  text-align: center;
+}
+
+p {
+  margin: 0.5em 0;
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>2.2 CSS Level 2 (CSS2)</h3>
+          <p>
+            <span class="pill pill--level">1998</span>
+            Introduced positioning, z-index, media types, and more powerful selectors.
+          </p>
+          <ul>
+            <li><strong>Major features:</strong> <code class="inline-code">position</code>, <code class="inline-code">z-index</code>, media-specific style sheets, more selectors.</li>
+            <li><strong>Problem solved:</strong> Enabled layout without table hacks and better separation of screen/print styles.</li>
+          </ul>
+          <pre><code>.banner {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: #111827;
+  color: #f9fafb;
+  padding: 1rem 2rem;
+}
+
+@media print {
+  body {
+    font-size: 12pt;
+    color: #000000;
+  }
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>2.3 CSS 2.1</h3>
+          <p>
+            <span class="pill pill--level">2011</span>
+            A revision of CSS2 that clarified behavior and removed unstable features.
+          </p>
+          <ul>
+            <li><strong>Major focus:</strong> float behavior, box model, and margin collapsing.</li>
+            <li><strong>Problem solved:</strong> Made cross‑browser layout behavior more predictable.</li>
+          </ul>
+          <pre><code>.sidebar {
+  float: left;
+  width: 240px;
+  margin-right: 1.5rem;
+}
+
+.content {
+  overflow: hidden; /* classic clearfix alternative */
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>2.4 CSS3 (modular CSS)</h3>
+          <p>
+            <span class="pill pill--modern">Modular</span>
+            CSS3 is not a single spec but a collection of modules that can evolve independently.
+          </p>
+          <ul>
+            <li><strong>Major modules:</strong> Selectors Level 3, Backgrounds &amp; Borders, Color, Transitions, Animations, Flexbox, Media Queries, Web Fonts.</li>
+            <li><strong>Problem solved:</strong> Allowed the platform to evolve feature‑by‑feature without waiting for a “big bang” release.</li>
+          </ul>
+          <pre><code>.card {
+  background: #ffffff;
+  border-radius: 0.75rem;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.2);
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>2.5 “CSS4” clarification</h3>
+          <p>
+            There is no single official “CSS4” specification. Instead, newer modules (Selectors
+            Level 4, Media Queries Level 4+, Color Level 4, and others) add modern features.
+          </p>
+          <ul>
+            <li><strong>Examples of modern features:</strong> <code class="inline-code">:is()</code>, <code class="inline-code">:where()</code>, <code class="inline-code">:has()</code>, <code class="inline-code">@media (prefers-color-scheme)</code>, container queries.</li>
+          </ul>
+          <pre><code>:is(h1, h2, h3) {
+  font-family: system-ui, sans-serif;
+  color: #0f172a;
+}
+
+.card:has(img.hero) {
+  border: 1px solid #3b82f6;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #020617;
+    color: #e5e7eb;
+  }
+}</code></pre>
+        </section>
+      </main>
+    </div>
+  </body>
+  </html>
+
+

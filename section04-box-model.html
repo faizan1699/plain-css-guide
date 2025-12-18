@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Section 4 – CSS Box Model</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <h1>CSS Master Guide</h1>
+        <nav>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="section01-introduction.html">1. Introduction</a></li>
+            <li><a href="section02-history.html">2. History &amp; Versions</a></li>
+            <li><a href="section03-selectors.html">3. Selectors</a></li>
+            <li><a href="section04-box-model.html">4. Box Model</a></li>
+            <li><a href="section05-layout.html">5. Layout Systems</a></li>
+            <li><a href="section06-structure.html">6. Page Structure</a></li>
+            <li><a href="section07-cards.html">7. Card Design</a></li>
+            <li><a href="section08-tables.html">8. Table Design</a></li>
+            <li><a href="section09-typography.html">9. Typography</a></li>
+            <li><a href="section10-visuals.html">10. Colors &amp; Visuals</a></li>
+            <li><a href="section11-animations.html">11. Effects &amp; Animations</a></li>
+            <li><a href="section12-responsive.html">12. Responsive Design</a></li>
+            <li><a href="section13-modern.html">13. Modern CSS</a></li>
+            <li><a href="section14-reference.html">14. Property Reference</a></li>
+            <li><a href="section15-best-practices.html">15. Best Practices</a></li>
+          </ul>
+        </nav>
+      </aside>
+      <main class="content">
+        <header class="content-header">
+          <h2>Section 4 – CSS Box Model</h2>
+          <p class="tagline">Content, padding, border, margin, box-sizing, and overflow.</p>
+        </header>
+
+        <section class="section-block">
+          <h3>4.1 Box model layers</h3>
+          <p>
+            Every element on a page is a box built from four layers:
+            <strong>content</strong>, <strong>padding</strong>, <strong>border</strong>, and
+            <strong>margin</strong>. Visualizing it from inside out:
+          </p>
+          <ul>
+            <li><strong>Content:</strong> text, images, or inline children.</li>
+            <li><strong>Padding:</strong> space between content and border.</li>
+            <li><strong>Border:</strong> line surrounding padding and content.</li>
+            <li><strong>Margin:</strong> outer space that separates this box from others.</li>
+          </ul>
+          <pre><code>.box {
+  width: 240px;          /* content width */
+  padding: 16px;         /* inner spacing */
+  border: 2px solid #e5e7eb;
+  margin: 24px;          /* outer spacing */
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>4.2 Content size – <code class="inline-code">width</code> and <code class="inline-code">height</code></h3>
+          <div class="property-card">
+            <h4>Property: <code class="inline-code">width</code></h4>
+            <p class="property-meta">
+              <strong>Default:</strong> <code class="inline-code">auto</code> (depends on display type)
+            </p>
+            <p><strong>Values:</strong> lengths (px, rem), percentages, keywords like <code class="inline-code">auto</code>, <code class="inline-code">min-content</code>, <code class="inline-code">max-content</code>, <code class="inline-code">fit-content</code>.</p>
+            <pre><code>.article {
+  max-width: 65ch;
+  margin-inline: auto;
+}</code></pre>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h3>4.3 Inner spacing – <code class="inline-code">padding</code></h3>
+          <div class="property-card">
+            <h4>Property: <code class="inline-code">padding</code></h4>
+            <p class="property-meta">
+              <strong>Default:</strong> <code class="inline-code">0</code> on most elements.
+            </p>
+            <p><strong>Shorthand:</strong> sets <code class="inline-code">padding-top</code>, <code class="inline-code">padding-right</code>, <code class="inline-code">padding-bottom</code>, <code class="inline-code">padding-left</code>.</p>
+            <pre><code>.card {
+  padding: 1.25rem 1.5rem 1.5rem;
+}</code></pre>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h3>4.4 Border – visual edge</h3>
+          <div class="property-card">
+            <h4>Property: <code class="inline-code">border</code></h4>
+            <p class="property-meta">
+              <strong>Default:</strong> style <code class="inline-code">none</code> (no visible border).
+            </p>
+            <p><strong>Shorthand:</strong> <code class="inline-code">border-width</code>, <code class="inline-code">border-style</code>, <code class="inline-code">border-color</code>.</p>
+            <pre><code>.input {
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+}</code></pre>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h3>4.5 Margin – outer spacing</h3>
+          <div class="property-card">
+            <h4>Property: <code class="inline-code">margin</code></h4>
+            <p class="property-meta">
+              <strong>Default:</strong> <code class="inline-code">0</code> on most elements (except some like headings).</p>
+            <p><strong>Use:</strong> Separate blocks and control vertical rhythm.</p>
+            <pre><code>.section {
+  margin-block: 2rem;
+}
+
+.centered {
+  max-width: 72rem;
+  margin-inline: auto;
+}</code></pre>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h3>4.6 <code class="inline-code">box-sizing</code></h3>
+          <div class="property-card">
+            <h4>Property: <code class="inline-code">box-sizing</code></h4>
+            <p class="property-meta">
+              <strong>Values:</strong> <code class="inline-code">content-box</code> (default), <code class="inline-code">border-box</code>.
+            </p>
+            <p><strong>Description:</strong> Controls whether width/height include padding and border.</p>
+            <pre><code>/* Recommended global rule */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}</code></pre>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h3>4.7 Overflow</h3>
+          <div class="property-card">
+            <h4>Property: <code class="inline-code">overflow</code></h4>
+            <p class="property-meta">
+              <strong>Values:</strong> <code class="inline-code">visible</code> (default), <code class="inline-code">hidden</code>, <code class="inline-code">scroll</code>, <code class="inline-code">auto</code>.
+            </p>
+            <p><strong>Use:</strong> Control how content that exceeds the box is handled.</p>
+            <pre><code>.scroll-panel {
+  max-height: 320px;
+  overflow: auto;
+  padding: 1rem;
+  border-radius: 0.75rem;
+}</code></pre>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+  </html>
+
+
