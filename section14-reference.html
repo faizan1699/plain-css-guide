@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Section 14 – CSS Property Reference A–Z</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <h1>CSS Master Guide</h1>
+        <nav>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="section01-introduction.html">1. Introduction</a></li>
+            <li><a href="section02-history.html">2. History &amp; Versions</a></li>
+            <li><a href="section03-selectors.html">3. Selectors</a></li>
+            <li><a href="section04-box-model.html">4. Box Model</a></li>
+            <li><a href="section05-layout.html">5. Layout Systems</a></li>
+            <li><a href="section06-structure.html">6. Page Structure</a></li>
+            <li><a href="section07-cards.html">7. Card Design</a></li>
+            <li><a href="section08-tables.html">8. Table Design</a></li>
+            <li><a href="section09-typography.html">9. Typography</a></li>
+            <li><a href="section10-visuals.html">10. Colors &amp; Visuals</a></li>
+            <li><a href="section11-animations.html">11. Effects &amp; Animations</a></li>
+            <li><a href="section12-responsive.html">12. Responsive Design</a></li>
+            <li><a href="section13-modern.html">13. Modern CSS</a></li>
+            <li><a href="section14-reference.html">14. Property Reference</a></li>
+            <li><a href="section15-best-practices.html">15. Best Practices</a></li>
+          </ul>
+        </nav>
+      </aside>
+      <main class="content">
+        <header class="content-header">
+          <h2>Section 14 – CSS Property Reference (A–Z)</h2>
+          <p class="tagline">
+            Complete encyclopedia-style reference of all commonly used CSS properties, organized by category.
+          </p>
+        </header>
+
+        <section class="section-block">
+          <h3>14.1 Layout &amp; Box Model Properties</h3>
+
+          <h4>display</h4>
+          <p><strong>Description:</strong> Controls how an element is displayed and participates in layout.</p>
+          <p><strong>Syntax:</strong> <code>display: &lt;value&gt;;</code></p>
+          <p><strong>Values:</strong> <code>block | inline | inline-block | flex | grid | none | contents | flow-root | table | table-cell | ...</code></p>
+          <p><strong>Default:</strong> <code>block</code> (for most elements), <code>inline</code> (for some)</p>
+          <pre><code>.container {
+  display: flex;
+}
+
+.inline-element {
+  display: inline-block;
+}</code></pre>
+
+          <h4>position</h4>
+          <p><strong>Description:</strong> Sets how an element is positioned in the document.</p>
+          <p><strong>Syntax:</strong> <code>position: &lt;value&gt;;</code></p>
+          <p><strong>Values:</strong> <code>static | relative | absolute | fixed | sticky</code></p>
+          <p><strong>Default:</strong> <code>static</code></p>
+          <pre><code>.tooltip {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+}</code></pre>
+
+          <h4>top, right, bottom, left, inset</h4>
+          <p><strong>Description:</strong> Offsets for positioned elements (not <code>static</code>).</p>
+          <p><strong>Syntax:</strong> <code>top: &lt;length&gt; | &lt;percentage&gt; | auto;</code></p>
+          <p><strong>Default:</strong> <code>auto</code></p>
+          <pre><code>.modal {
+  position: fixed;
+  inset: 0; /* shorthand for top: 0; right: 0; bottom: 0; left: 0; */
+}</code></pre>
+
+          <h4>z-index</h4>
+          <p><strong>Description:</strong> Controls stacking order of positioned elements.</p>
+          <p><strong>Syntax:</strong> <code>z-index: &lt;integer&gt; | auto;</code></p>
+          <p><strong>Default:</strong> <code>auto</code></p>
+          <p><strong>Browser Support:</strong> Works only on positioned elements (<code>position</code> other than <code>static</code>)</p>
+          <pre><code>.dropdown {
+  position: absolute;
+  z-index: 1000;
+}</code></pre>
+
+          <h4>float</h4>
+          <p><strong>Description:</strong> Takes element out of normal flow; text wraps around it.</p>
+          <p><strong>Syntax:</strong> <code>float: &lt;value&gt;;</code></p>
+          <p><strong>Values:</strong> <code>left | right | inline-start | inline-end | none</code></p>
+          <p><strong>Default:</strong> <code>none</code></p>
+          <pre><code>.image {
+  float: left;
+  margin-right: 1rem;
+}</code></pre>
+
+          <h4>clear</h4>
+          <p><strong>Description:</strong> Prevents element from being next to floated elements.</p>
+          <p><strong>Syntax:</strong> <code>clear: &lt;value&gt;;</code></p>
+          <p><strong>Values:</strong> <code>none | left | right | both | inline-start | inline-end</code></p>
+          <p><strong>Default:</strong> <code>none</code></p>
+          <pre><code>.footer {
+  clear: both;
+}</code></pre>
+
+          <h4>box-sizing</h4>
+          <p><strong>Description:</strong> Controls how <code>width</code> and <code>height</code> are calculated.</p>
+          <p><strong>Syntax:</strong> <code>box-sizing: &lt;value&gt;;</code></p>
+          <p><strong>Values:</strong> <code>content-box | border-box</code></p>
+          <p><strong>Default:</strong> <code>content-box</code></p>
+          <pre><code>* {
+  box-sizing: border-box;
+}</code></pre>
+
+          <h4>width, height</h4>
+          <p><strong>Description:</strong> Sets element dimensions.</p>
+          <p><strong>Syntax:</strong> <code>width: &lt;length&gt; | &lt;percentage&gt; | auto | fit-content | min-content | max-content;</code></p>
+          <p><strong>Default:</strong> <code>auto</code></p>
+          <pre><code>.container {
+  width: 100%;
+  max-width: 1200px;
+  height: auto;
+}</code></pre>
+
+          <h4>min-width, max-width, min-height, max-height</h4>
+          <p><strong>Description:</strong> Constrains element size.</p>
+          <p><strong>Syntax:</strong> <code>min-width: &lt;length&gt; | &lt;percentage&gt; | auto;</code></p>
+          <p><strong>Default:</strong> <code>auto</code> (for min), <code>none</code> (for max)</p>
+          <pre><code>.responsive {
+  width: 100%;
+  min-width: 320px;
+  max-width: 1200px;
+}</code></pre>
+
+          <h4>margin</h4>
+          <p><strong>Description:</strong> Outer spacing around element.</p>
+          <p><strong>Syntax:</strong> <code>margin: &lt;length&gt; | &lt;percentage&gt; | auto;</code> (shorthand)</p>
+          <p><strong>Default:</strong> <code>0</code></p>
+          <pre><code>.section {
+  margin: 2rem auto; /* vertical | horizontal */
+}
+
+.card {
+  margin: 1rem 1.5rem 2rem 1rem; /* top right bottom left */
+}</code></pre>
+
+          <h4>padding</h4>
+          <p><strong>Description:</strong> Inner spacing inside element border.</p>
+          <p><strong>Syntax:</strong> <code>padding: &lt;length&gt; | &lt;percentage&gt;;</code> (shorthand)</p>
+          <p><strong>Default:</strong> <code>0</code></p>
+          <pre><code>.button {
+  padding: 0.75rem 1.5rem;
+}</code></pre>
+
+          <h4>border</h4>
+          <p><strong>Description:</strong> Shorthand for border width, style, and color.</p>
+          <p><strong>Syntax:</strong> <code>border: &lt;width&gt; &lt;style&gt; &lt;color&gt;;</code></p>
+          <p><strong>Default:</strong> <code>medium none currentColor</code></p>
+          <pre><code>.card {
+  border: 1px solid #e5e7eb;
+}</code></pre>
+
+          <h4>border-radius</h4>
+          <p><strong>Description:</strong> Rounds element corners.</p>
+          <p><strong>Syntax:</strong> <code>border-radius: &lt;length&gt; | &lt;percentage&gt;;</code></p>
+          <p><strong>Default:</strong> <code>0</code></p>
+          <pre><code>.button {
+  border-radius: 0.5rem;
+}
+
+.circle {
+  border-radius: 50%;
+}</code></pre>
+
+          <h4>overflow</h4>
+          <p><strong>Description:</strong> Controls what happens when content overflows element box.</p>
+          <p><strong>Syntax:</strong> <code>overflow: &lt;value&gt;;</code></p>
+          <p><strong>Values:</strong> <code>visible | hidden | scroll | auto | clip</code></p>
+          <p><strong>Default:</strong> <code>visible</code></p>
+          <pre><code>.scrollable {
+  overflow-y: auto;
+  max-height: 400px;
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>14.2 Flexbox Properties</h3>
+
+          <h4>flex-direction</h4>
+          <p><strong>Description:</strong> Sets main axis direction for flex container.</p>
+          <p><strong>Syntax:</strong> <code>flex-direction: &lt;value&gt;;</code></p>
+          <p><strong>Values:</strong> <code>row | row-reverse | column | column-reverse</code></p>
+          <p><strong>Default:</strong> <code>row</code></p>
+          <pre><code>.flex-col {
+  display: flex;
+  flex-direction: column;
+}</code></pre>
+
+          <h4>flex-wrap</h4>
+          <p><strong>Description:</strong> Controls whether flex items wrap to new lines.</p>
+          <p><strong>Syntax:</strong> <code>flex-wrap: &lt;value&gt;;</code></p>
+          <p><strong>Values:</strong> <code>nowrap | wrap | wrap-reverse</code></p>
+          <p><strong>Default:</strong> <code>nowrap</code></p>
+          <pre><code>.flex-wrap {
+  display: flex;
+  flex-wrap: wrap;
+}</code></pre>
+
+          <h4>justify-content</h4>
+          <p><strong>Description:</strong> Aligns flex items along main axis.</p>
+          <p><strong>Syntax:</strong> <code>justify-content: &lt;value&gt;;</code></p>
+          <p><strong>Values:</strong> <code>flex-start | flex-end | center | space-between | space-around | space-evenly</code></p>
+          <p><strong>Default:</strong> <code>flex-start</code></p>
+          <pre><code>.navbar {
+  display: flex;
+  justify-content: space-between;
+}</code></pre>
+
+          <h4>align-items</h4>
+          <p><strong>Description:</strong> Aligns flex items along cross axis.</p>
+          <p><strong>Syntax:</strong> <code>align-items: &lt;value&gt;;</code></p>
+          <p><strong>Values:</strong> <code>stretch | flex-start | flex-end | center | baseline</code></p>
+          <p><strong>Default:</strong> <code>stretch</code></p>
+          <pre><code>.center {
+  display: flex;
+  align-items: center;
+}</code></pre>
+
+          <h4>gap</h4>
+          <p><strong>Description:</strong> Sets spacing between flex/grid items.</p>
+          <p><strong>Syntax:</strong> <code>gap: &lt;length&gt;;</code></p>
+          <p><strong>Default:</strong> <code>0</code></p>
+          <p><strong>Browser Support:</strong> Modern browsers (2020+)</p>
+          <pre><code>.flex-gap {
+  display: flex;
+  gap: 1rem;
+}</code></pre>
+
+          <h4>flex (shorthand)</h4>
+          <p><strong>Description:</strong> Shorthand for <code>flex-grow</code>, <code>flex-shrink</code>, <code>flex-basis</code>.</p>
+          <p><strong>Syntax:</strong> <code>flex: &lt;grow&gt; &lt;shrink&gt; &lt;basis&gt;;</code></p>
+          <p><strong>Default:</strong> <code>0 1 auto</code></p>
+          <pre><code>.flex-item {
+  flex: 1 1 0; /* grow shrink basis */
+}
+
+.fixed-item {
+  flex: 0 0 200px; /* fixed width */
+}</code></pre>
+
+          <h4>align-self</h4>
+          <p><strong>Description:</strong> Overrides <code>align-items</code> for individual flex item.</p>
+          <p><strong>Syntax:</strong> <code>align-self: &lt;value&gt;;</code></p>
+          <p><strong>Values:</strong> <code>auto | flex-start | flex-end | center | baseline | stretch</code></p>
+          <p><strong>Default:</strong> <code>auto</code></p>
+          <pre><code>.item-top {
+  align-self: flex-start;
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>14.3 CSS Grid Properties</h3>
+
+          <h4>grid-template-columns</h4>
+          <p><strong>Description:</strong> Defines column tracks in grid.</p>
+          <p><strong>Syntax:</strong> <code>grid-template-columns: &lt;track-list&gt;;</code></p>
+          <p><strong>Values:</strong> <code>none | &lt;track-size&gt;+ | repeat() | minmax() | auto-fill | auto-fit</code></p>
+          <p><strong>Default:</strong> <code>none</code></p>
+          <pre><code>.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.responsive-grid {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}</code></pre>
+
+          <h4>grid-template-rows</h4>
+          <p><strong>Description:</strong> Defines row tracks in grid.</p>
+          <p><strong>Syntax:</strong> <code>grid-template-rows: &lt;track-list&gt;;</code></p>
+          <p><strong>Default:</strong> <code>none</code></p>
+          <pre><code>.layout {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}</code></pre>
+
+          <h4>grid-template-areas</h4>
+          <p><strong>Description:</strong> Defines named grid areas.</p>
+          <p><strong>Syntax:</strong> <code>grid-template-areas: &lt;string&gt;+;</code></p>
+          <p><strong>Default:</strong> <code>none</code></p>
+          <pre><code>.page {
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";
+}
+
+.header { grid-area: header; }
+.sidebar { grid-area: sidebar; }
+.main { grid-area: main; }
+.footer { grid-area: footer; }</code></pre>
+
+          <h4>grid-column, grid-row</h4>
+          <p><strong>Description:</strong> Places grid item in specific columns/rows.</p>
+          <p><strong>Syntax:</strong> <code>grid-column: &lt;start-line&gt; / &lt;end-line&gt;;</code></p>
+          <p><strong>Default:</strong> <code>auto</code></p>
+          <pre><code>.span-two {
+  grid-column: 1 / 3;
+  grid-row: 1 / 2;
+}</code></pre>
+
+          <h4>grid-area</h4>
+          <p><strong>Description:</strong> Shorthand for <code>grid-row-start</code>, <code>grid-column-start</code>, <code>grid-row-end</code>, <code>grid-column-end</code>, or assigns named area.</p>
+          <p><strong>Syntax:</strong> <code>grid-area: &lt;name&gt; | &lt;row-start&gt; / &lt;col-start&gt; / &lt;row-end&gt; / &lt;col-end&gt;;</code></p>
+          <pre><code>.item {
+  grid-area: header;
+}
+
+/* or */
+.item {
+  grid-area: 1 / 1 / 2 / 3;
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>14.4 Typography Properties</h3>
+
+          <h4>font-family</h4>
+          <p><strong>Description:</strong> Sets font family with fallbacks.</p>
+          <p><strong>Syntax:</strong> <code>font-family: &lt;family-name&gt;+;</code></p>
+          <p><strong>Default:</strong> Browser default (usually serif)</p>
+          <pre><code>body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}</code></pre>
+
+          <h4>font-size</h4>
+          <p><strong>Description:</strong> Sets font size.</p>
+          <p><strong>Syntax:</strong> <code>font-size: &lt;length&gt; | &lt;percentage&gt; | &lt;keyword&gt;;</code></p>
+          <p><strong>Default:</strong> <code>medium</code> (typically 16px)</p>
+          <pre><code>h1 {
+  font-size: 2rem;
+}
+
+.small {
+  font-size: 0.875rem;
+}</code></pre>
+
+          <h4>font-weight</h4>
+          <p><strong>Description:</strong> Sets font thickness.</p>
+          <p><strong>Syntax:</strong> <code>font-weight: &lt;value&gt;;</code></p>
+          <p><strong>Values:</strong> <code>normal | bold | 100-900</code></p>
+          <p><strong>Default:</strong> <code>normal</code> (400)</p>
+          <pre><code>h1 {
+  font-weight: 700;
+}
+
+.light {
+  font-weight: 300;
+}</code></pre>
+
+          <h4>font-style</h4>
+          <p><strong>Description:</strong> Sets italic or oblique styling.</p>
+          <p><strong>Syntax:</strong> <code>font-style: &lt;value&gt;;</code></p>
+          <p><strong>Values:</strong> <code>normal | italic | oblique</code></p>
+          <p><strong>Default:</strong> <code>normal</code></p>
+          <pre><code>.emphasis {
+  font-style: italic;
+}</code></pre>
+
+          <h4>line-height</h4>
+          <p><strong>Description:</strong> Sets line spacing (leading).</p>
+          <p><strong>Syntax:</strong> <code>line-height: &lt;number&gt; | &lt;length&gt; | &lt;percentage&gt; | normal;</code></p>
+          <p><strong>Default:</strong> <code>normal</code> (typically ~1.2)</p>
+          <pre><code>body {
+  line-height: 1.6;
+}
+
+.tight {
+  line-height: 1.2;
+}</code></pre>
+
+          <h4>text-align</h4>
+          <p><strong>Description:</strong> Aligns text horizontally.</p>
+          <p><strong>Syntax:</strong> <code>text-align: &lt;value&gt;;</code></p>
+          <p><strong>Values:</strong> <code>left | right | center | justify | start | end</code></p>
+          <p><strong>Default:</strong> <code>start</code> (left in LTR)</p>
+          <pre><code>.center {
+  text-align: center;
+}</code></pre>
+
+          <h4>text-decoration</h4>
+          <p><strong>Description:</strong> Sets text decoration (underline, etc.).</p>
+          <p><strong>Syntax:</strong> <code>text-decoration: &lt;line&gt; &lt;style&gt; &lt;color&gt;;</code> (shorthand)</p>
+          <p><strong>Default:</strong> <code>none</code></p>
+          <pre><code>a {
+  text-decoration: underline;
+}
+
+.no-underline {
+  text-decoration: none;
+}</code></pre>
+
+          <h4>text-transform</h4>
+          <p><strong>Description:</strong> Transforms text case.</p>
+          <p><strong>Syntax:</strong> <code>text-transform: &lt;value&gt;;</code></p>
+          <p><strong>Values:</strong> <code>none | uppercase | lowercase | capitalize</code></p>
+          <p><strong>Default:</strong> <code>none</code></p>
+          <pre><code>.uppercase {
+  text-transform: uppercase;
+}</code></pre>
+
+          <h4>letter-spacing</h4>
+          <p><strong>Description:</strong> Sets spacing between characters.</p>
+          <p><strong>Syntax:</strong> <code>letter-spacing: &lt;length&gt; | normal;</code></p>
+          <p><strong>Default:</strong> <code>normal</code></p>
+          <pre><code>.tracking-wide {
+  letter-spacing: 0.1em;
+}
+
+.tracking-tight {
+  letter-spacing: -0.02em;
+}</code></pre>
+
+          <h4>word-spacing</h4>
+          <p><strong>Description:</strong> Sets spacing between words.</p>
+          <p><strong>Syntax:</strong> <code>word-spacing: &lt;length&gt; | normal;</code></p>
+          <p><strong>Default:</strong> <code>normal</code></p>
+          <pre><code>.spaced {
+  word-spacing: 0.25em;
+}</code></pre>
+
+          <h4>white-space</h4>
+          <p><strong>Description:</strong> Controls how whitespace is handled.</p>
+          <p><strong>Syntax:</strong> <code>white-space: &lt;value&gt;;</code></p>
+          <p><strong>Values:</strong> <code>normal | nowrap | pre | pre-wrap | pre-line</code></p>
+          <p><strong>Default:</strong> <code>normal</code></p>
+          <pre><code>.nowrap {
+  white-space: nowrap;
+}
+
+.preformatted {
+  white-space: pre-wrap;
+}</code></pre>
+
+          <h4>text-overflow</h4>
+          <p><strong>Description:</strong> Controls how overflowing text is displayed.</p>
+          <p><strong>Syntax:</strong> <code>text-overflow: &lt;value&gt;;</code></p>
+          <p><strong>Values:</strong> <code>clip | ellipsis | &lt;string&gt;</code></p>
+          <p><strong>Default:</strong> <code>clip</code></p>
+          <p><strong>Note:</strong> Requires <code>overflow: hidden</code> and <code>white-space: nowrap</code></p>
+          <pre><code>.ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}</code></pre>
+
+          <h4>text-shadow</h4>
+          <p><strong>Description:</strong> Adds shadow to text.</p>
+          <p><strong>Syntax:</strong> <code>text-shadow: &lt;offset-x&gt; &lt;offset-y&gt; &lt;blur&gt; &lt;color&gt;;</code></p>
+          <p><strong>Default:</strong> <code>none</code></p>
+          <pre><code>h1 {
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>14.5 Color &amp; Background Properties</h3>
+
+          <h4>color</h4>
+          <p><strong>Description:</strong> Sets text color.</p>
+          <p><strong>Syntax:</strong> <code>color: &lt;color&gt;;</code></p>
+          <p><strong>Values:</strong> Named colors, HEX, RGB, HSL, etc.</p>
+          <p><strong>Default:</strong> Browser default (usually black)</p>
+          <pre><code>body {
+  color: #111827;
+}
+
+.primary {
+  color: rgb(59, 130, 246);
+}</code></pre>
+
+          <h4>background-color</h4>
+          <p><strong>Description:</strong> Sets background color.</p>
+          <p><strong>Syntax:</strong> <code>background-color: &lt;color&gt; | transparent;</code></p>
+          <p><strong>Default:</strong> <code>transparent</code></p>
+          <pre><code>.card {
+  background-color: #ffffff;
+}</code></pre>
+
+          <h4>background-image</h4>
+          <p><strong>Description:</strong> Sets background image(s).</p>
+          <p><strong>Syntax:</strong> <code>background-image: &lt;image&gt; | none;</code></p>
+          <p><strong>Default:</strong> <code>none</code></p>
+          <pre><code>.hero {
+  background-image: url("hero-bg.jpg");
+}
+
+.gradient {
+  background-image: linear-gradient(135deg, #667eea, #764ba2);
+}</code></pre>
+
+          <h4>background-size</h4>
+          <p><strong>Description:</strong> Sets size of background image.</p>
+          <p><strong>Syntax:</strong> <code>background-size: &lt;length&gt; | &lt;percentage&gt; | cover | contain | auto;</code></p>
+          <p><strong>Default:</strong> <code>auto</code></p>
+          <pre><code>.cover {
+  background-size: cover;
+}
+
+.contain {
+  background-size: contain;
+}</code></pre>
+
+          <h4>background-position</h4>
+          <p><strong>Description:</strong> Sets position of background image.</p>
+          <p><strong>Syntax:</strong> <code>background-position: &lt;position&gt;;</code></p>
+          <p><strong>Default:</strong> <code>0% 0%</code> (top-left)</p>
+          <pre><code>.centered {
+  background-position: center;
+}
+
+.custom {
+  background-position: 20% 50%;
+}</code></pre>
+
+          <h4>background-repeat</h4>
+          <p><strong>Description:</strong> Controls how background image repeats.</p>
+          <p><strong>Syntax:</strong> <code>background-repeat: &lt;value&gt;;</code></p>
+          <p><strong>Values:</strong> <code>repeat | repeat-x | repeat-y | no-repeat | space | round</code></p>
+          <p><strong>Default:</strong> <code>repeat</code></p>
+          <pre><code>.no-repeat {
+  background-repeat: no-repeat;
+}</code></pre>
+
+          <h4>background (shorthand)</h4>
+          <p><strong>Description:</strong> Shorthand for all background properties.</p>
+          <p><strong>Syntax:</strong> <code>background: &lt;bg-color&gt; &lt;bg-image&gt; &lt;bg-position&gt; / &lt;bg-size&gt; &lt;bg-repeat&gt; &lt;bg-attachment&gt;;</code></p>
+          <pre><code>.hero {
+  background: linear-gradient(135deg, #0f172a, #1e293b) center / cover no-repeat;
+}</code></pre>
+
+          <h4>opacity</h4>
+          <p><strong>Description:</strong> Sets element transparency (0-1).</p>
+          <p><strong>Syntax:</strong> <code>opacity: &lt;number&gt;;</code></p>
+          <p><strong>Values:</strong> <code>0</code> (transparent) to <code>1</code> (opaque)</p>
+          <p><strong>Default:</strong> <code>1</code></p>
+          <pre><code>.overlay {
+  opacity: 0.6;
+}
+
+.hover-opacity:hover {
+  opacity: 0.8;
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>14.6 Border &amp; Outline Properties</h3>
+
+          <h4>border-width</h4>
+          <p><strong>Description:</strong> Sets border thickness.</p>
+          <p><strong>Syntax:</strong> <code>border-width: &lt;length&gt; | thin | medium | thick;</code></p>
+          <p><strong>Default:</strong> <code>medium</code></p>
+          <pre><code>.thin-border {
+  border-width: 1px;
+}</code></pre>
+
+          <h4>border-style</h4>
+          <p><strong>Description:</strong> Sets border line style.</p>
+          <p><strong>Syntax:</strong> <code>border-style: &lt;value&gt;;</code></p>
+          <p><strong>Values:</strong> <code>none | solid | dashed | dotted | double | groove | ridge | inset | outset</code></p>
+          <p><strong>Default:</strong> <code>none</code></p>
+          <pre><code>.dashed {
+  border-style: dashed;
+}</code></pre>
+
+          <h4>border-color</h4>
+          <p><strong>Description:</strong> Sets border color.</p>
+          <p><strong>Syntax:</strong> <code>border-color: &lt;color&gt;;</code></p>
+          <p><strong>Default:</strong> <code>currentColor</code></p>
+          <pre><code>.colored-border {
+  border-color: #3b82f6;
+}</code></pre>
+
+          <h4>outline</h4>
+          <p><strong>Description:</strong> Shorthand for outline (focus indicator).</p>
+          <p><strong>Syntax:</strong> <code>outline: &lt;width&gt; &lt;style&gt; &lt;color&gt;;</code></p>
+          <p><strong>Default:</strong> <code>medium none invert</code></p>
+          <p><strong>Note:</strong> Does not affect layout (unlike border)</p>
+          <pre><code>button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>14.7 Effects &amp; Transform Properties</h3>
+
+          <h4>box-shadow</h4>
+          <p><strong>Description:</strong> Adds shadow to element box.</p>
+          <p><strong>Syntax:</strong> <code>box-shadow: &lt;offset-x&gt; &lt;offset-y&gt; &lt;blur&gt; &lt;spread&gt; &lt;color&gt; inset?;</code></p>
+          <p><strong>Default:</strong> <code>none</code></p>
+          <pre><code>.card {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.elevated {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+              0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}</code></pre>
+
+          <h4>transform</h4>
+          <p><strong>Description:</strong> Applies 2D/3D transformations.</p>
+          <p><strong>Syntax:</strong> <code>transform: &lt;function&gt;+;</code></p>
+          <p><strong>Values:</strong> <code>translate() | rotate() | scale() | skew() | matrix() | ...</code></p>
+          <p><strong>Default:</strong> <code>none</code></p>
+          <pre><code>.centered {
+  transform: translate(-50%, -50%);
+}
+
+.scaled {
+  transform: scale(1.1);
+}
+
+.rotated {
+  transform: rotate(45deg);
+}</code></pre>
+
+          <h4>filter</h4>
+          <p><strong>Description:</strong> Applies visual effects (blur, brightness, etc.).</p>
+          <p><strong>Syntax:</strong> <code>filter: &lt;function&gt;+;</code></p>
+          <p><strong>Values:</strong> <code>blur() | brightness() | contrast() | grayscale() | hue-rotate() | ...</code></p>
+          <p><strong>Default:</strong> <code>none</code></p>
+          <pre><code>.blurred {
+  filter: blur(4px);
+}
+
+.grayscale {
+  filter: grayscale(100%);
+}
+
+.bright {
+  filter: brightness(1.2);
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>14.8 Transition &amp; Animation Properties</h3>
+
+          <h4>transition</h4>
+          <p><strong>Description:</strong> Shorthand for animating property changes.</p>
+          <p><strong>Syntax:</strong> <code>transition: &lt;property&gt; &lt;duration&gt; &lt;timing-function&gt; &lt;delay&gt;;</code></p>
+          <p><strong>Default:</strong> <code>all 0s ease 0s</code></p>
+          <pre><code>.button {
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.button:hover {
+  background-color: #2563eb;
+  transform: translateY(-2px);
+}</code></pre>
+
+          <h4>transition-property</h4>
+          <p><strong>Description:</strong> Specifies which properties to animate.</p>
+          <p><strong>Syntax:</strong> <code>transition-property: &lt;property&gt;+ | all | none;</code></p>
+          <p><strong>Default:</strong> <code>all</code></p>
+          <pre><code>.specific {
+  transition-property: opacity, transform;
+}</code></pre>
+
+          <h4>transition-duration</h4>
+          <p><strong>Description:</strong> Sets how long transition takes.</p>
+          <p><strong>Syntax:</strong> <code>transition-duration: &lt;time&gt;+;</code></p>
+          <p><strong>Default:</strong> <code>0s</code></p>
+          <pre><code>.slow {
+  transition-duration: 0.5s;
+}</code></pre>
+
+          <h4>transition-timing-function</h4>
+          <p><strong>Description:</strong> Sets acceleration curve.</p>
+          <p><strong>Syntax:</strong> <code>transition-timing-function: &lt;function&gt;;</code></p>
+          <p><strong>Values:</strong> <code>ease | linear | ease-in | ease-out | ease-in-out | cubic-bezier()</code></p>
+          <p><strong>Default:</strong> <code>ease</code></p>
+          <pre><code>.smooth {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}</code></pre>
+
+          <h4>animation</h4>
+          <p><strong>Description:</strong> Shorthand for keyframe animations.</p>
+          <p><strong>Syntax:</strong> <code>animation: &lt;name&gt; &lt;duration&gt; &lt;timing-function&gt; &lt;delay&gt; &lt;iteration-count&gt; &lt;direction&gt; &lt;fill-mode&gt; &lt;play-state&gt;;</code></p>
+          <pre><code>@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}</code></pre>
+
+          <h4>animation-name</h4>
+          <p><strong>Description:</strong> Name of @keyframes animation.</p>
+          <p><strong>Syntax:</strong> <code>animation-name: &lt;name&gt; | none;</code></p>
+          <p><strong>Default:</strong> <code>none</code></p>
+          <pre><code>.pulse {
+  animation-name: pulse;
+}</code></pre>
+
+          <h4>animation-duration</h4>
+          <p><strong>Description:</strong> How long animation takes.</p>
+          <p><strong>Syntax:</strong> <code>animation-duration: &lt;time&gt;+;</code></p>
+          <p><strong>Default:</strong> <code>0s</code></p>
+          <pre><code>.slow-animation {
+  animation-duration: 2s;
+}</code></pre>
+
+          <h4>animation-iteration-count</h4>
+          <p><strong>Description:</strong> How many times animation plays.</p>
+          <p><strong>Syntax:</strong> <code>animation-iteration-count: &lt;number&gt; | infinite;</code></p>
+          <p><strong>Default:</strong> <code>1</code></p>
+          <pre><code>.infinite {
+  animation-iteration-count: infinite;
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>14.9 List &amp; Table Properties</h3>
+
+          <h4>list-style</h4>
+          <p><strong>Description:</strong> Shorthand for list styling.</p>
+          <p><strong>Syntax:</strong> <code>list-style: &lt;type&gt; &lt;position&gt; &lt;image&gt;;</code></p>
+          <p><strong>Default:</strong> <code>disc outside none</code></p>
+          <pre><code>ul {
+  list-style: none;
+}
+
+.custom-list {
+  list-style: square inside;
+}</code></pre>
+
+          <h4>list-style-type</h4>
+          <p><strong>Description:</strong> Sets marker type.</p>
+          <p><strong>Syntax:</strong> <code>list-style-type: &lt;type&gt;;</code></p>
+          <p><strong>Values:</strong> <code>disc | circle | square | decimal | lower-roman | none | ...</code></p>
+          <pre><code>ol {
+  list-style-type: decimal;
+}</code></pre>
+
+          <h4>table-layout</h4>
+          <p><strong>Description:</strong> Controls table layout algorithm.</p>
+          <p><strong>Syntax:</strong> <code>table-layout: &lt;value&gt;;</code></p>
+          <p><strong>Values:</strong> <code>auto | fixed</code></p>
+          <p><strong>Default:</strong> <code>auto</code></p>
+          <pre><code>table {
+  table-layout: fixed;
+  width: 100%;
+}</code></pre>
+
+          <h4>border-collapse</h4>
+          <p><strong>Description:</strong> Controls whether table borders are collapsed.</p>
+          <p><strong>Syntax:</strong> <code>border-collapse: &lt;value&gt;;</code></p>
+          <p><strong>Values:</strong> <code>separate | collapse</code></p>
+          <p><strong>Default:</strong> <code>separate</code></p>
+          <pre><code>table {
+  border-collapse: collapse;
+}</code></pre>
+
+          <h4>caption-side</h4>
+          <p><strong>Description:</strong> Sets position of table caption.</p>
+          <p><strong>Syntax:</strong> <code>caption-side: &lt;value&gt;;</code></p>
+          <p><strong>Values:</strong> <code>top | bottom</code></p>
+          <p><strong>Default:</strong> <code>top</code></p>
+          <pre><code>caption {
+  caption-side: bottom;
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>14.10 Miscellaneous Properties</h3>
+
+          <h4>cursor</h4>
+          <p><strong>Description:</strong> Sets cursor type on hover.</p>
+          <p><strong>Syntax:</strong> <code>cursor: &lt;value&gt;;</code></p>
+          <p><strong>Values:</strong> <code>auto | pointer | default | text | not-allowed | wait | ...</code></p>
+          <p><strong>Default:</strong> <code>auto</code></p>
+          <pre><code>button {
+  cursor: pointer;
+}
+
+.disabled {
+  cursor: not-allowed;
+}</code></pre>
+
+          <h4>user-select</h4>
+          <p><strong>Description:</strong> Controls text selection.</p>
+          <p><strong>Syntax:</strong> <code>user-select: &lt;value&gt;;</code></p>
+          <p><strong>Values:</strong> <code>auto | none | text | all | contain</code></p>
+          <p><strong>Default:</strong> <code>auto</code></p>
+          <pre><code>.no-select {
+  user-select: none;
+}</code></pre>
+
+          <h4>visibility</h4>
+          <p><strong>Description:</strong> Controls element visibility (keeps layout space).</p>
+          <p><strong>Syntax:</strong> <code>visibility: &lt;value&gt;;</code></p>
+          <p><strong>Values:</strong> <code>visible | hidden | collapse</code></p>
+          <p><strong>Default:</strong> <code>visible</code></p>
+          <p><strong>Note:</strong> Unlike <code>display: none</code>, hidden element still takes space.</p>
+          <pre><code>.hidden {
+  visibility: hidden;
+}</code></pre>
+
+          <h4>resize</h4>
+          <p><strong>Description:</strong> Allows user to resize element.</p>
+          <p><strong>Syntax:</strong> <code>resize: &lt;value&gt;;</code></p>
+          <p><strong>Values:</strong> <code>none | both | horizontal | vertical</code></p>
+          <p><strong>Default:</strong> <code>none</code></p>
+          <p><strong>Note:</strong> Requires <code>overflow</code> other than <code>visible</code></p>
+          <pre><code>textarea {
+  resize: vertical;
+}</code></pre>
+
+          <h4>scroll-behavior</h4>
+          <p><strong>Description:</strong> Controls smooth scrolling.</p>
+          <p><strong>Syntax:</strong> <code>scroll-behavior: &lt;value&gt;;</code></p>
+          <p><strong>Values:</strong> <code>auto | smooth</code></p>
+          <p><strong>Default:</strong> <code>auto</code></p>
+          <pre><code>html {
+  scroll-behavior: smooth;
+}</code></pre>
+
+          <h4>will-change</h4>
+          <p><strong>Description:</strong> Hints browser about upcoming changes (performance optimization).</p>
+          <p><strong>Syntax:</strong> <code>will-change: &lt;property&gt;+ | auto;</code></p>
+          <p><strong>Default:</strong> <code>auto</code></p>
+          <p><strong>Note:</strong> Use sparingly; only when element will actually change.</p>
+          <pre><code>.animated {
+  will-change: transform, opacity;
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>14.11 Logical Properties (Modern CSS)</h3>
+          <p>Logical properties adapt to text direction (LTR/RTL) and writing mode.</p>
+
+          <h4>margin-block, margin-inline</h4>
+          <p><strong>Description:</strong> Logical margin (block = vertical, inline = horizontal in LTR).</p>
+          <pre><code>.section {
+  margin-block: 2rem; /* top and bottom */
+  margin-inline: auto; /* left and right */
+}</code></pre>
+
+          <h4>padding-block, padding-inline</h4>
+          <p><strong>Description:</strong> Logical padding.</p>
+          <pre><code>.card {
+  padding-block: 1.5rem;
+  padding-inline: 1rem;
+}</code></pre>
+
+          <h4>inset-block, inset-inline</h4>
+          <p><strong>Description:</strong> Logical positioning offsets.</p>
+          <pre><code>.positioned {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+}</code></pre>
+        </section>
+
+        <footer class="content-footer">
+          <p>
+            <strong>Note:</strong> This reference covers the most commonly used CSS properties. For
+            complete specifications and experimental features, consult
+            <a href="https://developer.mozilla.org/docs/Web/CSS" target="_blank" rel="noopener">MDN Web Docs</a>.
+          </p>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
+
