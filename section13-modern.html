@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Section 13 – Modern CSS Features</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <h1>CSS Master Guide</h1>
+        <nav>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="section01-introduction.html">1. Introduction</a></li>
+            <li><a href="section02-history.html">2. History &amp; Versions</a></li>
+            <li><a href="section03-selectors.html">3. Selectors</a></li>
+            <li><a href="section04-box-model.html">4. Box Model</a></li>
+            <li><a href="section05-layout.html">5. Layout Systems</a></li>
+            <li><a href="section06-structure.html">6. Page Structure</a></li>
+            <li><a href="section07-cards.html">7. Card Design</a></li>
+            <li><a href="section08-tables.html">8. Table Design</a></li>
+            <li><a href="section09-typography.html">9. Typography</a></li>
+            <li><a href="section10-visuals.html">10. Colors &amp; Visuals</a></li>
+            <li><a href="section11-animations.html">11. Effects &amp; Animations</a></li>
+            <li><a href="section12-responsive.html">12. Responsive Design</a></li>
+            <li><a href="section13-modern.html">13. Modern CSS</a></li>
+            <li><a href="section14-reference.html">14. Property Reference</a></li>
+            <li><a href="section15-best-practices.html">15. Best Practices</a></li>
+          </ul>
+        </nav>
+      </aside>
+      <main class="content">
+        <header class="content-header">
+          <h2>Section 13 – Modern CSS Features</h2>
+          <p class="tagline">
+            Custom properties, math functions, aspect ratios, container queries, logical properties,
+            and user preference media queries.
+          </p>
+        </header>
+
+        <section class="section-block">
+          <h3>13.1 CSS variables (custom properties)</h3>
+          <pre><code>:root {
+  --color-primary: #3b82f6;
+  --radius-lg: 1rem;
+}
+
+.button {
+  background-color: var(--color-primary);
+  border-radius: var(--radius-lg);
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>13.2 calc, min, max, clamp</h3>
+          <pre><code>.sidebar {
+  width: calc(100% - 3rem);
+}
+
+.title {
+  font-size: clamp(1.5rem, 1.1rem + 1vw, 2.25rem);
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>13.3 Aspect ratio</h3>
+          <pre><code>.video {
+  aspect-ratio: 16 / 9;
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>13.4 Container queries</h3>
+          <pre><code>.card-grid {
+  container-type: inline-size;
+}
+
+@container (min-width: 480px) {
+  .card {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+  }
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>13.5 Logical properties</h3>
+          <pre><code>.section {
+  padding-block: 2rem;
+  padding-inline: 1.5rem;
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>13.6 prefers-color-scheme &amp; prefers-reduced-motion</h3>
+          <pre><code>@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #020617;
+    color: #e5e7eb;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}</code></pre>
+        </section>
+      </main>
+    </div>
+  </body>
+  </html>
+
+

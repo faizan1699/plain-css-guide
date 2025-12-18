@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Section 12 – Media Queries &amp; Responsive Design</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <h1>CSS Master Guide</h1>
+        <nav>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="section01-introduction.html">1. Introduction</a></li>
+            <li><a href="section02-history.html">2. History &amp; Versions</a></li>
+            <li><a href="section03-selectors.html">3. Selectors</a></li>
+            <li><a href="section04-box-model.html">4. Box Model</a></li>
+            <li><a href="section05-layout.html">5. Layout Systems</a></li>
+            <li><a href="section06-structure.html">6. Page Structure</a></li>
+            <li><a href="section07-cards.html">7. Card Design</a></li>
+            <li><a href="section08-tables.html">8. Table Design</a></li>
+            <li><a href="section09-typography.html">9. Typography</a></li>
+            <li><a href="section10-visuals.html">10. Colors &amp; Visuals</a></li>
+            <li><a href="section11-animations.html">11. Effects &amp; Animations</a></li>
+            <li><a href="section12-responsive.html">12. Responsive Design</a></li>
+            <li><a href="section13-modern.html">13. Modern CSS</a></li>
+            <li><a href="section14-reference.html">14. Property Reference</a></li>
+            <li><a href="section15-best-practices.html">15. Best Practices</a></li>
+          </ul>
+        </nav>
+      </aside>
+      <main class="content">
+        <header class="content-header">
+          <h2>Section 12 – Media Queries &amp; Responsive Design</h2>
+          <p class="tagline">
+            Mobile‑first layouts, breakpoints, orientation queries, and real‑world responsive
+            patterns.
+          </p>
+        </header>
+
+        <section class="section-block">
+          <h3>12.1 Media query basics</h3>
+          <pre><code>@media (min-width: 768px) {
+  .sidebar {
+    display: block;
+  }
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>12.2 Mobile‑first breakpoints</h3>
+          <pre><code>.container {
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding-inline: 2.5rem;
+  }
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>12.3 Orientation and device features</h3>
+          <pre><code>@media (orientation: landscape) {
+  .gallery {
+    grid-auto-flow: column;
+  }
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>12.4 Responsive typography</h3>
+          <pre><code>.hero-title {
+  font-size: clamp(1.875rem, 1.2rem + 1.5vw, 2.75rem);
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>12.5 Real‑world responsive layout example</h3>
+          <pre><code>.layout {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .layout {
+    flex-direction: row;
+  }
+}</code></pre>
+        </section>
+      </main>
+    </div>
+  </body>
+  </html>
+
+

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Section 15 – Performance, Best Practices &amp; Common Mistakes</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <h1>CSS Master Guide</h1>
+        <nav>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="section01-introduction.html">1. Introduction</a></li>
+            <li><a href="section02-history.html">2. History &amp; Versions</a></li>
+            <li><a href="section03-selectors.html">3. Selectors</a></li>
+            <li><a href="section04-box-model.html">4. Box Model</a></li>
+            <li><a href="section05-layout.html">5. Layout Systems</a></li>
+            <li><a href="section06-structure.html">6. Page Structure</a></li>
+            <li><a href="section07-cards.html">7. Card Design</a></li>
+            <li><a href="section08-tables.html">8. Table Design</a></li>
+            <li><a href="section09-typography.html">9. Typography</a></li>
+            <li><a href="section10-visuals.html">10. Colors &amp; Visuals</a></li>
+            <li><a href="section11-animations.html">11. Effects &amp; Animations</a></li>
+            <li><a href="section12-responsive.html">12. Responsive Design</a></li>
+            <li><a href="section13-modern.html">13. Modern CSS</a></li>
+            <li><a href="section14-reference.html">14. Property Reference</a></li>
+            <li><a href="section15-best-practices.html">15. Best Practices</a></li>
+          </ul>
+        </nav>
+      </aside>
+      <main class="content">
+        <header class="content-header">
+          <h2>Section 15 – Performance, Best Practices &amp; Common Mistakes</h2>
+          <p class="tagline">
+            From small beginner tips to advanced architecture, optimization, and accessibility.
+          </p>
+        </header>
+
+        <section class="section-block">
+          <h3>15.1 Performance tips</h3>
+          <ul>
+            <li>Prefer class selectors over very deep descendant selectors.</li>
+            <li>Minify and bundle CSS for production.</li>
+            <li>Animate <code class="inline-code">transform</code> and <code class="inline-code">opacity</code> instead of expensive properties like <code class="inline-code">top</code> or <code class="inline-code">width</code>.</li>
+            <li>Use <code class="inline-code">will-change</code> only for elements that actually animate.</li>
+          </ul>
+          <pre><code>.fade-up {
+  will-change: transform, opacity;
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>15.2 Maintainable CSS &amp; BEM</h3>
+          <pre><code>.card { }
+.card__title { }
+.card__button { }
+.card--featured { }</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>15.3 Common mistakes</h3>
+          <ul>
+            <li>Overusing <code class="inline-code">!important</code> instead of fixing specificity.</li>
+            <li>Mixing layout techniques (floats, Flexbox, Grid) without a plan.</li>
+            <li>Hard‑coding all dimensions in pixels instead of using <code class="inline-code">rem</code> or percentages.</li>
+            <li>Removing focus outlines without providing accessible alternatives.</li>
+          </ul>
+          <pre><code>.button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>15.4 Accessibility considerations</h3>
+          <ul>
+            <li>Ensure text and UI controls have sufficient color contrast.</li>
+            <li>Do not rely on color alone to communicate state (e.g. errors or success).</li>
+            <li>Respect <code class="inline-code">prefers-reduced-motion</code> and avoid aggressive animations.</li>
+            <li>Use semantic HTML and ARIA roles only when truly needed.</li>
+          </ul>
+          <pre><code>@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}</code></pre>
+        </section>
+      </main>
+    </div>
+  </body>
+  </html>
+
+

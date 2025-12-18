@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Section 11 – Effects &amp; Animations</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <h1>CSS Master Guide</h1>
+        <nav>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="section01-introduction.html">1. Introduction</a></li>
+            <li><a href="section02-history.html">2. History &amp; Versions</a></li>
+            <li><a href="section03-selectors.html">3. Selectors</a></li>
+            <li><a href="section04-box-model.html">4. Box Model</a></li>
+            <li><a href="section05-layout.html">5. Layout Systems</a></li>
+            <li><a href="section06-structure.html">6. Page Structure</a></li>
+            <li><a href="section07-cards.html">7. Card Design</a></li>
+            <li><a href="section08-tables.html">8. Table Design</a></li>
+            <li><a href="section09-typography.html">9. Typography</a></li>
+            <li><a href="section10-visuals.html">10. Colors &amp; Visuals</a></li>
+            <li><a href="section11-animations.html">11. Effects &amp; Animations</a></li>
+            <li><a href="section12-responsive.html">12. Responsive Design</a></li>
+            <li><a href="section13-modern.html">13. Modern CSS</a></li>
+            <li><a href="section14-reference.html">14. Property Reference</a></li>
+            <li><a href="section15-best-practices.html">15. Best Practices</a></li>
+          </ul>
+        </nav>
+      </aside>
+      <main class="content">
+        <header class="content-header">
+          <h2>Section 11 – Effects &amp; Animations</h2>
+          <p class="tagline">
+            Transitions, transforms, keyframes, filters, and shadows with practical hover and motion
+            patterns.
+          </p>
+        </header>
+
+        <section class="section-block">
+          <h3>11.1 Transitions</h3>
+          <pre><code>.button {
+  background-color: #2563eb;
+  transform: translateY(0);
+  transition:
+    background-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.button:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-2px);
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>11.2 Transforms</h3>
+          <pre><code>.card:hover {
+  transform: translateY(-4px) scale(1.01);
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>11.3 Keyframes &amp; animation</h3>
+          <pre><code>@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.pulse {
+  animation: pulse 1.5s ease-in-out infinite;
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>11.4 Filters &amp; shadows</h3>
+          <pre><code>.frosted {
+  backdrop-filter: blur(16px);
+}
+
+.card-shadow {
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.18);
+}</code></pre>
+        </section>
+      </main>
+    </div>
+  </body>
+  </html>
+
+

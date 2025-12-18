@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Section 9 – Typography &amp; Text Properties</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <h1>CSS Master Guide</h1>
+        <nav>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="section01-introduction.html">1. Introduction</a></li>
+            <li><a href="section02-history.html">2. History &amp; Versions</a></li>
+            <li><a href="section03-selectors.html">3. Selectors</a></li>
+            <li><a href="section04-box-model.html">4. Box Model</a></li>
+            <li><a href="section05-layout.html">5. Layout Systems</a></li>
+            <li><a href="section06-structure.html">6. Page Structure</a></li>
+            <li><a href="section07-cards.html">7. Card Design</a></li>
+            <li><a href="section08-tables.html">8. Table Design</a></li>
+            <li><a href="section09-typography.html">9. Typography</a></li>
+            <li><a href="section10-visuals.html">10. Colors &amp; Visuals</a></li>
+            <li><a href="section11-animations.html">11. Effects &amp; Animations</a></li>
+            <li><a href="section12-responsive.html">12. Responsive Design</a></li>
+            <li><a href="section13-modern.html">13. Modern CSS</a></li>
+            <li><a href="section14-reference.html">14. Property Reference</a></li>
+            <li><a href="section15-best-practices.html">15. Best Practices</a></li>
+          </ul>
+        </nav>
+      </aside>
+      <main class="content">
+        <header class="content-header">
+          <h2>Section 9 – Typography &amp; Text Properties</h2>
+          <p class="tagline">
+            Control fonts, sizes, spacing, alignment, decoration, and overflow from beginner to
+            advanced.
+          </p>
+        </header>
+
+        <section class="section-block">
+          <h3>9.1 Font family &amp; web-safe stacks</h3>
+          <div class="property-card">
+            <h4>Property: <code class="inline-code">font-family</code></h4>
+            <p class="property-meta"><strong>Default:</strong> browser‑dependent.</p>
+            <pre><code>body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}</code></pre>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h3>9.2 Font size &amp; scale</h3>
+          <div class="property-card">
+            <h4>Property: <code class="inline-code">font-size</code></h4>
+            <p class="property-meta">
+              <strong>Values:</strong> length (<code class="inline-code">px</code>, <code class="inline-code">rem</code>), keyword (e.g. <code class="inline-code">small</code>), percentage.
+            </p>
+            <pre><code>html {
+  font-size: 16px;
+}
+
+h1 { font-size: 2.25rem; }
+h2 { font-size: 1.875rem; }
+p  { font-size: 1rem; }</code></pre>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h3>9.3 Font weight, style, and line height</h3>
+          <pre><code>h1 {
+  font-weight: 700;   /* bold */
+}
+
+em {
+  font-style: italic;
+}
+
+body {
+  line-height: 1.6;
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>9.4 Letter &amp; word spacing</h3>
+          <pre><code>.tracking-tight {
+  letter-spacing: -0.02em;
+}
+
+.tracking-wide {
+  letter-spacing: 0.1em;
+}
+
+.word-spacing {
+  word-spacing: 0.2em;
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>9.5 Text alignment &amp; decoration</h3>
+          <pre><code>.text-center {
+  text-align: center;
+}
+
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.15em;
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>9.6 Text transform &amp; white space</h3>
+          <pre><code>.uppercase {
+  text-transform: uppercase;
+}
+
+.nowrap {
+  white-space: nowrap;
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>9.7 Text overflow</h3>
+          <pre><code>.ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}</code></pre>
+        </section>
+      </main>
+    </div>
+  </body>
+  </html>
+
+

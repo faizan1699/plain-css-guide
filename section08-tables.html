@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Section 8 – Table Design in CSS</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <h1>CSS Master Guide</h1>
+        <nav>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="section01-introduction.html">1. Introduction</a></li>
+            <li><a href="section02-history.html">2. History &amp; Versions</a></li>
+            <li><a href="section03-selectors.html">3. Selectors</a></li>
+            <li><a href="section04-box-model.html">4. Box Model</a></li>
+            <li><a href="section05-layout.html">5. Layout Systems</a></li>
+            <li><a href="section06-structure.html">6. Page Structure</a></li>
+            <li><a href="section07-cards.html">7. Card Design</a></li>
+            <li><a href="section08-tables.html">8. Table Design</a></li>
+            <li><a href="section09-typography.html">9. Typography</a></li>
+            <li><a href="section10-visuals.html">10. Colors &amp; Visuals</a></li>
+            <li><a href="section11-animations.html">11. Effects &amp; Animations</a></li>
+            <li><a href="section12-responsive.html">12. Responsive Design</a></li>
+            <li><a href="section13-modern.html">13. Modern CSS</a></li>
+            <li><a href="section14-reference.html">14. Property Reference</a></li>
+            <li><a href="section15-best-practices.html">15. Best Practices</a></li>
+          </ul>
+        </nav>
+      </aside>
+      <main class="content">
+        <header class="content-header">
+          <h2>Section 8 – Table Design in CSS</h2>
+          <p class="tagline">
+            Semantic data tables with layout control, stripe patterns, and responsive strategies.
+          </p>
+        </header>
+
+        <section class="section-block">
+          <h3>8.1 Basic table markup</h3>
+          <pre><code>&lt;div class="table-wrapper"&gt;
+  &lt;table class="table"&gt;
+    &lt;caption&gt;Monthly sales&lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th&gt;Month&lt;/th&gt;
+        &lt;th&gt;Sales&lt;/th&gt;
+        &lt;th&gt;Growth&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;td&gt;January&lt;/td&gt;
+        &lt;td&gt;$20,000&lt;/td&gt;
+        &lt;td&gt;+5%&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>8.2 Table layout &amp; borders</h3>
+          <div class="property-card">
+            <h4><code class="inline-code">table-layout</code></h4>
+            <p class="property-meta">
+              <strong>Values:</strong> <code class="inline-code">auto</code> (default), <code class="inline-code">fixed</code>.
+            </p>
+            <pre><code>.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}</code></pre>
+          </div>
+
+          <div class="property-card">
+            <h4><code class="inline-code">border-collapse</code></h4>
+            <p class="property-meta">
+              <strong>Values:</strong> <code class="inline-code">separate</code>, <code class="inline-code">collapse</code>.
+            </p>
+            <pre><code>.table {
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  border: 1px solid #e5e7eb;
+  padding: 0.6rem 0.8rem;
+}</code></pre>
+          </div>
+
+          <div class="property-card">
+            <h4><code class="inline-code">caption-side</code></h4>
+            <pre><code>.table caption {
+  caption-side: top;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}</code></pre>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h3>8.3 Row striping and hover states</h3>
+          <pre><code>.table tbody tr:nth-child(odd) {
+  background-color: #f9fafb;
+}
+
+.table tbody tr:hover {
+  background-color: #eff6ff;
+}</code></pre>
+        </section>
+
+        <section class="section-block">
+          <h3>8.4 Scrollable / responsive tables (simple approach)</h3>
+          <pre><code>.table-wrapper {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  min-width: 640px;
+}</code></pre>
+          <p>
+            The wrapper allows horizontal scrolling on smaller screens while preserving native table
+            semantics.
+          </p>
+        </section>
+      </main>
+    </div>
+  </body>
+  </html>
+
+
