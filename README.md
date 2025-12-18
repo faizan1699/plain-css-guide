@@ -1,5 +1,7 @@
 # CSS Master Guide
 
+🌐 **Live Site**: [https://faizan1699.github.io/plain-css-guide/](https://faizan1699.github.io/plain-css-guide/)
+
 A complete, production-focused CSS handbook and reference, covering fundamentals to advanced modern features. This project is intended to be used as:
 
 - A learning handbook for beginners to advanced frontend engineers.
